@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/v2.css?v=8">
-<link rel="stylesheet" href="/assets/pages.css?v=6">
+<link rel="stylesheet" href="/assets/pages.css?v=7">
 </head>
 <body class="home v2">
 <a class="skip" href="#main">Skip to content</a>
@@ -42,10 +42,10 @@
 <section class="sec"><div class="wrap">
   <div class="sec-head"><div><p class="label reveal">Built for</p><h2 class="display-sm reveal">Real workloads, at open-model prices.</h2></div></div>
   <div class="cards-4">
-    <div class="box reveal"><p class="k">Coding agents</p><h3>Long sessions, many tool calls.</h3><p>GLM-5.3 and Kimi-K3.1-Pro behind one key. Our correctness work targets complete streams and valid tool arguments.</p></div>
-    <div class="box reveal"><p class="k">Assistants &amp; chat</p><h3>Streaming chat for products.</h3><p>Fast Flash models for interactive apps, with server-sent events and per-key limits.</p></div>
-    <div class="box reveal"><p class="k">Search &amp; RAG</p><h3>Read long documents.</h3><p>Built on our long-context serving research, where capacity, retrieval and latency are measured together.</p></div>
-    <div class="box reveal"><p class="k">Batch &amp; data</p><h3>Process at scale.</h3><p>Classification, extraction and synthesis from $0.10 in / $0.20 out per million tokens.</p></div>
+    <div class="box reveal"><p class="k">Coding agents</p><h3>Long sessions, many tool calls.</h3><p>GLM-5.3 and Kimi-K3.1-Pro behind one key. Our correctness work targets complete streams and valid tool arguments.</p><a class="more" href="/blog/agent-correctness/">97 → 0 empty-argument failures <span aria-hidden="true">→</span></a></div>
+    <div class="box reveal"><p class="k">Assistants &amp; chat</p><h3>Streaming chat for products.</h3><p>Fast Flash models for interactive apps, with server-sent events and per-key limits.</p><a class="more" href="/models/">qwen3.8-flash-next · ~273 tok/s <span aria-hidden="true">→</span></a></div>
+    <div class="box reveal"><p class="k">Search &amp; RAG</p><h3>Read long documents.</h3><p>Built on our long-context serving research, where capacity, retrieval and latency are measured together.</p><a class="more" href="/blog/million-token-context/">1,045,368-token retrieval run <span aria-hidden="true">→</span></a></div>
+    <div class="box reveal"><p class="k">Batch &amp; data</p><h3>Process at scale.</h3><p>Classification, extraction and synthesis from $0.10 in / $0.20 out per million tokens.</p><a class="more" href="/models/">DeepSeek-V4.1-Flash · $0.10 / 1M <span aria-hidden="true">→</span></a></div>
   </div>
 </div></section>
 
@@ -89,6 +89,11 @@
 </div></section>
 
 <section class="sec"><div class="wrap">
+  <div class="sec-head"><div><p class="label reveal">For teams</p><h2 class="display-sm reveal">Bigger workload? <em>Tell us about it.</em></h2></div><p class="reveal">Volume pricing, dedicated capacity, or open models on GPUs you already own. We read every message.</p></div>
+  <div class="actions reveal"><a class="btn btn-light" href="https://t.me/hokeemDeng">Talk to us on Telegram <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/credits/">Developer credits</a></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
   <div class="sec-head"><div><p class="label reveal">Pricing</p><h2 class="display-sm reveal">From $0.10 per million tokens.</h2></div><a class="btn btn-ghost btn-sm reveal" href="/models/">All models <span aria-hidden="true">→</span></a></div>
   <div class="cards-3">
     <a class="box reveal" href="/models/"><p class="k"><img class="" src="/assets/logos/deepseek-color.svg" alt="" width="18" height="18"> DeepSeek</p><h3>DeepSeek-V4.1-Flash</h3><p>$0.10 input · $0.20 output per 1M tokens</p><span class="more">Details <span aria-hidden="true">→</span></span></a>
@@ -100,6 +105,7 @@
   <p class="label reveal">Zenith Tokens</p>
   <h2 class="display-sm reveal">Make your first call in <em>minutes.</em></h2>
   <div class="actions reveal"><a class="btn btn-light" href="https://tokens.aitist.ai/sign-up">Get an API key <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/docs/">Read the quickstart</a><a class="btn btn-ghost" href="https://t.me/hokeemDeng">Talk to us on Telegram</a></div>
+  <p class="fine reveal" style="margin-top:20px">Building something real on open models? <a href="/credits/" style="color:var(--fg)">Apply for developer credits <span aria-hidden="true">→</span></a></p>
 </div></section>
 </main>
 <footer class="footer">

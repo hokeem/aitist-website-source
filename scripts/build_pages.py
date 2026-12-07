@@ -19,6 +19,10 @@ MODELS = [
     ('qwen3.8-flash-next', 'Alibaba', '阿里巴巴 通义', 'qwen-color', '0.10', '0.20', ['Low latency', 'General'], ['低延迟', '通用'], 'rgba(97,92,237,.18)'),
 ]
 
+# single-stream decode speed (output tok/s), short prompt, measured by our team on Dec 1, 2026
+SPEED = {'deepseek-ai/DeepSeek-V4.1-Flash': '~244', 'zai-org/GLM-5.3': '~79', 'glm-5.3-flash': '~191',
+         'moonshotai/Kimi-K3.1-Pro': '~55', 'qwen3.8-flash-next': '~273'}
+
 
 class P:  # language helper
     def __init__(self, lang): self.lang = lang; self.zh = lang == 'zh'
@@ -81,7 +85,7 @@ def write(L, path, title, desc, body):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/v2.css?v=8">
-<link rel="stylesheet" href="/assets/pages.css?v=6">
+<link rel="stylesheet" href="/assets/pages.css?v=7">
 </head>
 <body class="home v2">
 <a class="skip" href="#main">{L.t('Skip to content', '跳到正文')}</a>
@@ -155,6 +159,7 @@ def cta_band(L):
   <p class="label reveal">Zenith Tokens</p>
   <h2 class="display-sm reveal">{L.t('Make your first call in <em>minutes.</em>', '几分钟内，完成<em>第一次调用。</em>')}</h2>
   <div class="actions reveal"><a class="btn btn-light" href="{SIGNUP}">{L.t('Get an API key', '获取 API key')} {AR}</a><a class="btn btn-ghost" href="{L.u('/docs/')}">{L.t('Read the quickstart', '阅读快速开始')}</a><a class="btn btn-ghost" href="{TG}">{L.t('Talk to us on Telegram', '在 Telegram 联系我们')}</a></div>
+  <p class="fine reveal" style="margin-top:20px">{L.t('Building something real on open models?', '在用开源模型做真实项目？')} <a href="{L.u('/credits/')}" style="color:var(--fg)">{L.t('Apply for developer credits', '申请开发者额度')} {AR}</a></p>
 </div></section>'''
 
 
@@ -179,10 +184,10 @@ def build(L):
 <section class="sec"><div class="wrap">
   <div class="sec-head"><div><p class="label reveal">{L.t('Built for', '适用场景')}</p><h2 class="display-sm reveal">{L.t('Real workloads, at open-model prices.', '真实任务，开源模型的价格。')}</h2></div></div>
   <div class="cards-4">
-    <div class="box reveal"><p class="k">{L.t('Coding agents', '编程 Agent')}</p><h3>{L.t('Long sessions, many tool calls.', '长会话，大量工具调用。')}</h3><p>{L.t('GLM-5.3 and Kimi-K3.1-Pro behind one key. Our correctness work targets complete streams and valid tool arguments.', '一个 key 调用 GLM-5.3 和 Kimi-K3.1-Pro。我们的正确性工作专注于完整的流式输出和合法的工具参数。')}</p></div>
-    <div class="box reveal"><p class="k">{L.t('Assistants &amp; chat', '助手与对话')}</p><h3>{L.t('Streaming chat for products.', '为产品提供流式对话。')}</h3><p>{L.t('Fast Flash models for interactive apps, with server-sent events and per-key limits.', '快速的 Flash 模型适合交互应用，支持 SSE 流式输出和按 key 限流。')}</p></div>
-    <div class="box reveal"><p class="k">{L.t('Search &amp; RAG', '检索与 RAG')}</p><h3>{L.t('Read long documents.', '读懂长文档。')}</h3><p>{L.t('Built on our long-context serving research, where capacity, retrieval and latency are measured together.', '基于我们的长上下文推理研究：容量、检索与延迟一起实测。')}</p></div>
-    <div class="box reveal"><p class="k">{L.t('Batch &amp; data', '批处理与数据')}</p><h3>{L.t('Process at scale.', '规模化处理。')}</h3><p>{L.t('Classification, extraction and synthesis from $0.10 in / $0.20 out per million tokens.', '分类、抽取、合成，每百万 token 输入 0.10 / 输出 0.20 美元起。')}</p></div>
+    <div class="box reveal"><p class="k">{L.t('Coding agents', '编程 Agent')}</p><h3>{L.t('Long sessions, many tool calls.', '长会话，大量工具调用。')}</h3><p>{L.t('GLM-5.3 and Kimi-K3.1-Pro behind one key. Our correctness work targets complete streams and valid tool arguments.', '一个 key 调用 GLM-5.3 和 Kimi-K3.1-Pro。我们的正确性工作专注于完整的流式输出和合法的工具参数。')}</p><a class="more" href="/blog/agent-correctness/">{L.t('97 → 0 empty-argument failures', '空参数错误 97 → 0')} {AR}</a></div>
+    <div class="box reveal"><p class="k">{L.t('Assistants &amp; chat', '助手与对话')}</p><h3>{L.t('Streaming chat for products.', '为产品提供流式对话。')}</h3><p>{L.t('Fast Flash models for interactive apps, with server-sent events and per-key limits.', '快速的 Flash 模型适合交互应用，支持 SSE 流式输出和按 key 限流。')}</p><a class="more" href="{L.u('/models/')}">{L.t('qwen3.8-flash-next · ~273 tok/s', 'qwen3.8-flash-next · 约 273 tok/s')} {AR}</a></div>
+    <div class="box reveal"><p class="k">{L.t('Search &amp; RAG', '检索与 RAG')}</p><h3>{L.t('Read long documents.', '读懂长文档。')}</h3><p>{L.t('Built on our long-context serving research, where capacity, retrieval and latency are measured together.', '基于我们的长上下文推理研究：容量、检索与延迟一起实测。')}</p><a class="more" href="/blog/million-token-context/">{L.t('1,045,368-token retrieval run', '1,045,368 token 检索实测')} {AR}</a></div>
+    <div class="box reveal"><p class="k">{L.t('Batch &amp; data', '批处理与数据')}</p><h3>{L.t('Process at scale.', '规模化处理。')}</h3><p>{L.t('Classification, extraction and synthesis from $0.10 in / $0.20 out per million tokens.', '分类、抽取、合成，每百万 token 输入 0.10 / 输出 0.20 美元起。')}</p><a class="more" href="{L.u('/models/')}">{L.t('DeepSeek-V4.1-Flash · $0.10 / 1M', 'DeepSeek-V4.1-Flash · 0.10 美元 / 百万')} {AR}</a></div>
   </div>
 </div></section>
 
@@ -214,6 +219,11 @@ def build(L):
 </div></section>
 
 <section class="sec"><div class="wrap">
+  <div class="sec-head"><div><p class="label reveal">{L.t('For teams', '面向团队')}</p><h2 class="display-sm reveal">{L.t('Bigger workload? <em>Tell us about it.</em>', '负载更大？<em>直接聊聊。</em>')}</h2></div><p class="reveal">{L.t('Volume pricing, dedicated capacity, or open models on GPUs you already own. We read every message.', '量大价格、专属容量，或者在你自己的 GPU 上跑开源模型。每条消息我们都会看。')}</p></div>
+  <div class="actions reveal"><a class="btn btn-light" href="{TG}">{L.t('Talk to us on Telegram', '在 Telegram 联系我们')} {AR}</a><a class="btn btn-ghost" href="{L.u('/credits/')}">{L.t('Developer credits', '开发者额度')}</a></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
   <div class="sec-head"><div><p class="label reveal">{L.t('Pricing', '价格')}</p><h2 class="display-sm reveal">{L.t('From $0.10 per million tokens.', '每百万 token 0.10 美元起。')}</h2></div><a class="btn btn-ghost btn-sm reveal" href="{L.u('/models/')}">{L.t('All models', '全部模型')} {AR}</a></div>
   <div class="cards-3">''' + ''.join(f'''
     <a class="box reveal" href="{L.u('/models/')}"><p class="k">{logo_img(lg, size=18)} {L.t(ven, vzh)}</p><h3>{n.split('/')[-1]}</h3><p>{L.t(f'${i} input · ${o} output per 1M tokens', f'输入 ${i} · 输出 ${o} / 百万 token')}</p><span class="more">{L.t('Details', '详情')} {AR}</span></a>'''
@@ -228,12 +238,12 @@ def build(L):
       <div class="model-logo">{logo_img(lg)}</div>
       <div><h3>{n.split('/')[-1]}</h3><p class="vendor">{L.t(ven, vzh)} · <code style="font-size:12.5px">{n}</code></p></div>
       <div class="tags">{''.join(f'<i>{x}</i>' for x in (tz if L.zh else te))}</div>
-      <div class="price"><div><small>{L.t('Input', '输入')}</small><b>${i} <em>/ 1M</em></b></div><div><small>{L.t('Output', '输出')}</small><b>${o} <em>/ 1M</em></b></div></div>
+      <div class="price"><div><small>{L.t('Input', '输入')}</small><b>${i} <em>/ 1M</em></b></div><div><small>{L.t('Output', '输出')}</small><b>${o} <em>/ 1M</em></b></div><div><small>{L.t('Speed', '速度')}</small><b>{SPEED[n]} <em>tok/s</em></b></div></div>
     </article>''' for n, ven, vzh, lg, i, o, te, tz, glow in MODELS)
     vendors = ''.join(f'<span>{logo_img(lg, size=28)}{name}</span>' for lg, name in
                       [('deepseek-color', 'DeepSeek'), ('zhipu-color', L.t('Zhipu GLM', '智谱 GLM')), ('kimi-light', 'Kimi'), ('qwen-color', L.t('Qwen', '通义千问 Qwen'))])
     rows = '\n'.join(f'<tr><td class="m">{logo_img(lg, "logo", 20)}{n}<small>{L.t(ven, vzh)}</small></td>'
-                     f'<td class="p">${i} <em>/ 1M</em></td><td class="p">${o} <em>/ 1M</em></td><td>{L.t("Chat · OpenAI-compatible", "对话 · 兼容 OpenAI")}</td></tr>'
+                     f'<td class="p">${i} <em>/ 1M</em></td><td class="p">${o} <em>/ 1M</em></td><td class="p">{SPEED[n]} <em>tok/s</em></td><td>{L.t("Chat · OpenAI-compatible", "对话 · 兼容 OpenAI")}</td></tr>'
                      for n, ven, vzh, lg, i, o, *_ in MODELS)
     write(L, '/models/', L.t('Models & pricing', '模型与价格'), L.t('Open models on Zenith Tokens with per-token pricing.', 'Zenith Tokens 上的开源模型与按 token 计价。'),
     hero(L.t('Models &amp; pricing', '模型与价格'), L.t('Open models, <em>honest prices.</em>', '开源模型，<em>价格透明。</em>'),
@@ -252,15 +262,15 @@ def build(L):
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="sec-head"><div><p class="label reveal">{L.t('Price list', '价格表')}</p><h2 class="display-sm reveal">{L.t('Per million tokens, in USD.', '每百万 token，美元计价。')}</h2></div></div>
+  <div class="sec-head"><div><p class="label reveal">{L.t('Price list', '价格表')}</p><h2 class="display-sm reveal">{L.t('Price and speed, side by side.', '价格和速度，放在一起看。')}</h2></div></div>
   <div class="tbl-wrap reveal"><table class="tbl">
-    <thead><tr><th>{L.t('Model', '模型')}</th><th>{L.t('Input', '输入')}</th><th>{L.t('Output', '输出')}</th><th>{L.t('Endpoint', '接口')}</th></tr></thead>
+    <thead><tr><th>{L.t('Model', '模型')}</th><th>{L.t('Input', '输入')}</th><th>{L.t('Output', '输出')}</th><th>{L.t('Speed', '速度')}</th><th>{L.t('Endpoint', '接口')}</th></tr></thead>
     <tbody>
 {rows}
     </tbody>
   </table></div>
-  <p class="fine">{L.t(f'Prices as listed on the Zenith Tokens Model Square on November 20, 2026. Kimi-K3.1-Pro is also served as kimi-k3.1-pro and kimi-k3.1-pro-sgl. Live prices and status are on <a href="{TOKENS}/pricing" style="color:var(--fg)">tokens.aitist.ai/pricing</a>, which is the source of truth.',
-      f'价格取自 2026 年 11 月 20 日的 Zenith Tokens 模型广场。Kimi-K3.1-Pro 另有 kimi-k3.1-pro 与 kimi-k3.1-pro-sgl 两个服务变体。实时价格与状态以 <a href="{TOKENS}/pricing" style="color:var(--fg)">tokens.aitist.ai/pricing</a> 为准。')}</p>
+  <p class="fine">{L.t(f'Prices as listed on the Zenith Tokens Model Square on November 20, 2026. Kimi-K3.1-Pro is also served as kimi-k3.1-pro and kimi-k3.1-pro-sgl. Live prices and status are on <a href="{TOKENS}/pricing" style="color:var(--fg)">tokens.aitist.ai/pricing</a>, which is the source of truth. Speed is single-stream decode output on a short prompt, measured by our team on December 1, 2026. It is a snapshot, not a service level.',
+      f'价格取自 2026 年 11 月 20 日的 Zenith Tokens 模型广场。Kimi-K3.1-Pro 另有 kimi-k3.1-pro 与 kimi-k3.1-pro-sgl 两个服务变体。实时价格与状态以 <a href="{TOKENS}/pricing" style="color:var(--fg)">tokens.aitist.ai/pricing</a> 为准。速度为单路请求、短提示词下的解码输出速度，由我们团队于 2026 年 12 月 1 日实测，仅为一次快照，不代表服务等级承诺。')}</p>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -439,7 +449,12 @@ def update_home(src, L):
     s = re.sub(r'<header class="nav" role="banner">.*?</header>', nav(L, '/'), s, flags=re.S)
     s = re.sub(r'<footer class="footer">.*?</footer>', footer(L), s, flags=re.S)
     s = re.sub(r'<section class="product" id="product">.*?</section>\n', product_band(L), s, flags=re.S)
-    s = s.replace('pages.css?v=1', 'pages.css?v=5').replace('boot.js?v=7', 'boot.js?v=8')
+    s = s.replace('<p>At their core, GPUs are sand. We make that sand smarter, so useful AI costs less to serve.</p>',
+                  '<p>Open-model APIs, served on the inference stack we build. DeepSeek, GLM, Kimi and Qwen through one OpenAI-compatible endpoint, from $0.10 per million tokens.</p>')
+    if 'class="announce' not in s:
+        s = s.replace('<p class="eyebrow reveal">Efficient inference</p>',
+                      '<a class="announce reveal" href="/models/"><b>New</b> Kimi-K3.1-Pro is live on Zenith Tokens <span aria-hidden="true">→</span></a>\n      <p class="eyebrow reveal">Efficient inference</p>', 1)
+    s = s.replace('pages.css?v=1', 'pages.css?v=7').replace('pages.css?v=5', 'pages.css?v=7').replace('pages.css?v=6', 'pages.css?v=7').replace('boot.js?v=7', 'boot.js?v=8')
     if '<link rel="alternate" hreflang' not in s:
         s = s.replace('<link rel="icon"', '<link rel="alternate" hreflang="en" href="/">\n<link rel="alternate" hreflang="zh-CN" href="/zh/">\n<link rel="icon"', 1)
     return s
@@ -456,7 +471,8 @@ def homes():
     H1_ZH = re.sub(r'>.*</h1>', '>经我们之手的每一块 <em class="dim">GPU</em>，<br>都会点石成<em class="gold">金。</em></h1>', H1_EN, flags=re.S)
     TR = [
         ('Efficient inference', '高效推理'),
-        ('At their core, GPUs are sand. We make that sand smarter, so useful AI costs less to serve.', 'GPU 的本质是沙。我们让这些沙变得更聪明，让有用的 AI 以更低的成本被提供。'),
+        ('Open-model APIs, served on the inference stack we build. DeepSeek, GLM, Kimi and Qwen through one OpenAI-compatible endpoint, from $0.10 per million tokens.', '开源模型 API，跑在我们自研的推理栈上。一个兼容 OpenAI 的接口调用 DeepSeek、GLM、Kimi 和 Qwen，每百万 token 0.10 美元起。'),
+        ('Kimi-K3.1-Pro is live on Zenith Tokens', 'Kimi-K3.1-Pro 已在 Zenith Tokens 上线'), ('New', '新'),
         ('Start building', '开始使用'), ('Explore Zenith Tokens', '了解 Zenith Tokens'),
         ('Communication', '通信'), ('Long context', '长上下文'), ('Throughput', '吞吐'), ('Reliability', '可靠性'),
         ('From silicon to possibility', '从硅到可能'),

@@ -412,6 +412,16 @@ ART.append(dict(
 
 
 # ======================================================================= pages
+# per-note end card: connect the research to something a reader can call today
+CTA_DEFAULT = ('This work runs underneath Zenith Tokens. Every open model on it is one API key away.', '这些工程都运行在 Zenith Tokens 之下。平台上的每个开源模型，一个 API key 就能调用。')
+CTA = {
+    'million-token-context': ('Reading long documents? Call Kimi-K3.1-Pro and GLM-5.3 on Zenith Tokens through one OpenAI-compatible API.', '要读长文档？在 Zenith Tokens 上通过一个兼容 OpenAI 的 API 调用 Kimi-K3.1-Pro 和 GLM-5.3。'),
+    'kimi-deployment-frontier': ('Kimi-K3.1-Pro is live on Zenith Tokens, at $0.20 in / $0.40 out per million tokens.', 'Kimi-K3.1-Pro 已在 Zenith Tokens 上线，每百万 token 输入 0.20 / 输出 0.40 美元。'),
+    'agent-correctness': ('Building a coding agent? Run GLM-5.3 and Kimi-K3.1-Pro tool calls through Zenith Tokens.', '在做编程 Agent？通过 Zenith Tokens 调用 GLM-5.3 和 Kimi-K3.1-Pro 的工具调用。'),
+    'kv-aware-serving': ('Long prompts with repeated prefixes? Try them on Zenith Tokens, from $0.10 per million input tokens.', '长提示词、重复前缀？在 Zenith Tokens 上试试，输入每百万 token 0.10 美元起。'),
+}
+
+
 def article_page(L, a, idx):
     prev_a = ART[idx - 1] if idx > 0 else None
     next_a = ART[idx + 1] if idx + 1 < len(ART) else None
@@ -441,7 +451,7 @@ def article_page(L, a, idx):
     <div class="art-body">
 {render_blocks(L, a['blocks'])}
 {data}
-      <div class="art-cta"><p>{L.t('This work runs underneath Zenith Tokens.', '这些工程都运行在 Zenith Tokens 之下。')}</p><a class="btn btn-light btn-sm" href="{B.SIGNUP}">{L.t('Try Zenith Tokens', '试用 Zenith Tokens')} {AR}</a></div>
+      <div class="art-cta"><p>{L.t(*CTA.get(a['slug'], CTA_DEFAULT))}</p><div class="actions"><a class="btn btn-light btn-sm" href="{B.SIGNUP}">{L.t('Get an API key', '获取 API key')} {AR}</a><a class="btn btn-ghost btn-sm" href="{L.u('/models/')}">{L.t('Models &amp; pricing', '模型与价格')}</a></div></div>
       <nav class="art-nav">{nav_links}</nav>
     </div>
   </div>

@@ -302,3 +302,12 @@ html[lang^=zh] .art-body>p,html[lang^=zh] .art-body li{line-height:1.95;font-siz
   .art-fig::before{content:'Swipe to explore diagram →';display:block;margin-bottom:14px;font:500 11px/1.5 var(--sans);color:var(--fg-2)}
   html[lang^=zh] .art-fig::before{content:'左右滑动查看完整图表 →'}
 }
+
+/* homepage announcement pill */
+.announce{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;padding:7px 14px 7px 8px;border:1px solid var(--line);border-radius:999px;background:#0d0d0c;font-size:13.5px;color:var(--fg-2);text-decoration:none;transition:border-color .2s,color .2s}
+.announce b{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#0a0a0a;background:var(--gold);padding:5px 8px;border-radius:999px}
+.announce:hover{color:var(--fg);border-color:rgba(201,168,106,.5)}
+.hero-copy .announce{display:flex;width:max-content;max-width:100%}
+.art-cta p{max-width:46ch}
+.art-cta .actions{flex-shrink:0;margin:0}
+@media (max-width:640px){.announce{font-size:12.5px}}
